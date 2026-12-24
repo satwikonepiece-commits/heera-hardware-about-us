@@ -1,0 +1,301 @@
+---
+import AboutMonograph from "../components/concepts/AboutMonograph.astro";
+import AboutGallery from "../components/concepts/AboutGallery.astro";
+import AboutSalon from "../components/concepts/AboutSalon.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0b0a09">
+    <title>About Section Concepts — Heera Hardware</title>
+    <meta
+      name="description"
+      content="Three design directions for the Heera Hardware About Us section: The Monograph, The Gallery and The Salon."
+    >
+    <link rel="icon" type="image/png" sizes="64x64" href={`${base}/heera-hardware-icon.png`}>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href={fontHref}>
+    <style is:global>
+      html {
+        background: #0b0a09;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+
+      body.abh-preview {
+        margin: 0;
+        overflow-x: clip;
+        background: #0b0a09;
+        color: #f2e7d3;
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .abh-preview *,
+      .abh-preview *::before,
+      .abh-preview *::after {
+        box-sizing: border-box;
+      }
+
+      .abh-nav {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 56px;
+        padding: 9px clamp(16px, 3.2vw, 44px);
+        border-bottom: 1px solid rgba(232, 210, 162, 0.16);
+        background: rgba(10, 9, 8, 0.9);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+      }
+
+      .abh-nav__brand {
+        color: rgba(234, 212, 164, 0.72);
+        font-size: 0.64rem;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        line-height: 1.4;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .abh-nav__brand i {
+        margin: 0 6px;
+        font-style: normal;
+        opacity: 0.5;
+      }
+
+      .abh-nav__links {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 2.4vw, 32px);
+      }
+
+      .abh-nav__links a {
+        position: relative;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 7px;
+        padding: 6px 0;
+        color: #ead4a4;
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        line-height: 1.2;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition: color 0.3s ease;
+      }
+
+      .abh-nav__links a span {
+        color: rgba(234, 212, 164, 0.48);
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+      }
+
+      .abh-nav__links a::after {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 1px;
+        background: #ead4a4;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        content: "";
+      }
+
+      .abh-nav__links a:hover,
+      .abh-nav__links a:focus-visible {
+        color: #fff7e6;
+      }
+
+      .abh-nav__links a:hover::after,
+      .abh-nav__links a:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .abh-nav__links a:focus-visible {
+        border-radius: 2px;
+        outline: 2px solid #ead4a4;
+        outline-offset: 4px;
+      }
+
+      .abh-tag {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 14px;
+        row-gap: 6px;
+        padding: clamp(28px, 3.2vw, 44px) clamp(20px, 4vw, 48px) clamp(24px, 2.8vw, 38px);
+        border-top: 1px solid rgba(232, 210, 162, 0.12);
+        background: #0b0a09;
+        scroll-margin-top: 56px;
+      }
+
+      .abh-tag:first-child {
+        border-top: 0;
+      }
+
+      .abh-tag span {
+        color: rgba(234, 212, 164, 0.55);
+        font-size: 0.64rem;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        line-height: 1.4;
+        text-transform: uppercase;
+      }
+
+      .abh-tag strong {
+        color: #f3e6cf;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+        font-style: italic;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+      }
+
+      .abh-tag em {
+        flex-basis: 100%;
+        color: rgba(234, 212, 164, 0.55);
+        font-size: 0.68rem;
+        font-style: normal;
+        letter-spacing: 0.08em;
+        line-height: 1.7;
+      }
+
+      .abh-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding: 24px clamp(20px, 4vw, 48px);
+        border-top: 1px solid rgba(232, 210, 162, 0.14);
+        background: #0b0a09;
+        color: rgba(234, 212, 164, 0.5);
+        font-size: 0.66rem;
+        letter-spacing: 0.12em;
+        line-height: 1.6;
+        text-transform: uppercase;
+      }
+
+      .abh-foot a {
+        color: #ead4a4;
+        text-decoration: none;
+      }
+
+      .abh-foot a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .abh-foot a:focus-visible {
+        border-radius: 2px;
+        outline: 2px solid #ead4a4;
+        outline-offset: 4px;
+      }
+
+      @media (max-width: 900px) {
+        .abh-nav__brand {
+          display: none;
+        }
+
+        .abh-nav {
+          padding-inline: 16px;
+        }
+
+        .abh-nav__links {
+          width: 100%;
+          justify-content: space-between;
+          gap: 10px;
+        }
+
+        .abh-nav__links a {
+          font-size: 0.66rem;
+          letter-spacing: 0.1em;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .abh-nav__links a span {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .abh-preview *,
+        .abh-preview *::before,
+        .abh-preview *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="abh-preview">
+    <nav class="abh-nav" aria-label="Concept previews">
+      <span class="abh-nav__brand">Heera Hardware <i>·</i> About Section Concepts</span>
+      <div class="abh-nav__links">
+        <a href="#concept-1"><span>01</span> Monograph</a>
+        <a href="#concept-2"><span>02</span> Gallery</a>
+        <a href="#concept-3"><span>03</span> Salon</a>
+      </div>
+    </nav>
+
+    <main class="abh-main">
+      <div class="abh-tag" id="concept-1">
+        <span>Concept 01</span>
+        <strong>The Monograph</strong>
+        <em>Editorial dark spread · Playfair Display + Inter · curtain reveal, line-masked title &amp; parallax</em>
+      </div>
+      <AboutMonograph />
+
+      <div class="abh-tag" id="concept-2">
+        <span>Concept 02</span>
+        <strong>The Gallery</strong>
+        <em>Cinematic arch monolith · Plus Jakarta Sans + Cormorant Garamond · wipe reveal &amp; overlapping type</em>
+      </div>
+      <AboutGallery />
+
+      <div class="abh-tag" id="concept-3">
+        <span>Concept 03</span>
+        <strong>The Salon</strong>
+        <em>Champagne heritage editorial · Bodoni Moda + Inter · iris reveal, framed storefront &amp; gilt “Since 1983”</em>
+      </div>
+      <AboutSalon />
+    </main>
+
+    <footer class="abh-foot">
+      <span>Three directions · one showroom · preview only, homepage untouched</span>
+      <a href="#concept-1">Back to top ↑</a>
+    </footer>
+
+    <script>
+      import { initAboutConcepts } from "../client/about-concepts";
+      initAboutConcepts();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# Operating system clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and tooling folders
+.vscode/
+.idea/
+
+# Local scratch files
+*.tmp
+*.log
+
+# Astro build output and npm dependencies
+.astro/
+dist/
+node_modules/

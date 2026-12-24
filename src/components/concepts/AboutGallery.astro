@@ -1,0 +1,455 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const image = `${base}/photos/showroom/wood-pallette.webp`;
+---
+
+<section class="abh-g" data-abh-concept="gallery" aria-labelledby="abh-g-title">
+  <span class="abh-g-halo" aria-hidden="true" data-g-halo></span>
+
+  <div class="abh-g-inner">
+    <header class="abh-g-top">
+      <p class="abh-g-kicker" data-g-top>
+        <span class="abh-g-kicker__dot" aria-hidden="true"></span>
+        About Heera Hardware
+      </p>
+      <p class="abh-g-place" data-g-top>Hosapete, Karnataka</p>
+    </header>
+
+    <div class="abh-g-stage">
+      <div class="abh-g-copy">
+        <h2 class="abh-g-title" id="abh-g-title">
+          <span class="abh-g-line"><span class="abh-g-line__in" data-g-line>A name</span></span>
+          <span class="abh-g-line"><span class="abh-g-line__in" data-g-line>homes have</span></span>
+          <span class="abh-g-line"><span class="abh-g-line__in" data-g-line>trusted</span></span>
+          <span class="abh-g-line abh-g-line--em"><span class="abh-g-line__in" data-g-line><em>since 1983.</em></span></span>
+        </h2>
+
+        <div class="abh-g-foot">
+          <p class="abh-g-body" data-g-body>
+            For over four decades, Heera Hardware has helped Hosapete shape homes that feel like their own — from tiles and bath fittings to modular kitchens, paints and door hardware, all chosen with care.
+          </p>
+        </div>
+      </div>
+
+      <figure class="abh-g-figure">
+        <div class="abh-g-reveal" data-g-reveal>
+          <div class="abh-g-media">
+            <img
+              class="abh-g-img"
+              data-g-img
+              src={image}
+              width="960"
+              height="1280"
+              alt="Floor-to-ceiling timber, laminate and veneer panel displays inside the Wood Palette studio at Heera Hardware."
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="abh-g-shade" aria-hidden="true"></span>
+            <span class="abh-g-edge" aria-hidden="true"></span>
+          </div>
+        </div>
+        <figcaption class="abh-g-cap" data-g-cap>
+          <span class="abh-g-cap__rule" data-g-cap-rule aria-hidden="true"></span>
+          <span><em>Wood Palette</em> — panel studio, Hosapete</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .abh-g {
+    --g-bg: #0c0b0a;
+    --g-ink: #f5ecdc;
+    --g-muted: #c9bca9;
+    --g-dim: #a69680;
+    --g-gold: #d6b36a;
+    --g-champ: #ead4a4;
+    --g-line: rgba(232, 210, 162, 0.2);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: clamp(88px, 9.5vw, 140px) 0 clamp(88px, 9vw, 128px);
+    background: var(--g-bg);
+    color: var(--g-ink);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .abh-g *,
+  .abh-g *::before,
+  .abh-g *::after {
+    box-sizing: border-box;
+  }
+
+  .abh-g::before {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 4;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 210, 162, 0.34), transparent);
+    pointer-events: none;
+    content: "";
+  }
+
+  .abh-g-halo {
+    position: absolute;
+    top: 12%;
+    right: 2%;
+    z-index: 0;
+    width: clamp(420px, 52vw, 820px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(198, 148, 72, 0.2) 0%, rgba(198, 148, 72, 0.07) 40%, transparent 70%);
+    filter: blur(26px);
+    pointer-events: none;
+    transform-origin: 50% 50%;
+  }
+
+  .abh-g-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1320px, calc(100% - clamp(40px, 8vw, 120px)));
+    margin-inline: auto;
+  }
+
+  .abh-g-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin-bottom: clamp(30px, 4vw, 54px);
+  }
+
+  .abh-g-kicker,
+  .abh-g-place {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .abh-g-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--g-champ);
+  }
+
+  .abh-g-kicker__dot {
+    display: block;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--g-gold);
+  }
+
+  .abh-g-place {
+    color: var(--g-dim);
+    white-space: nowrap;
+  }
+
+  .abh-g-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: clamp(12px, 1.5vw, 24px);
+  }
+
+  .abh-g-copy {
+    position: relative;
+    z-index: 3;
+    grid-column: 1 / 11;
+    grid-row: 1;
+  }
+
+  .abh-g-title {
+    margin: 0;
+    color: var(--g-ink);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(3.2rem, 9.7vw, 8.8rem);
+    font-weight: 800;
+    letter-spacing: -0.062em;
+    line-height: 0.89;
+  }
+
+  .abh-g-line {
+    display: block;
+    overflow: hidden;
+    margin: -0.06em -0.1em -0.1em 0;
+    padding: 0.06em 0.1em 0.1em 0;
+  }
+
+  .abh-g-line__in {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .abh-g-line--em {
+    position: relative;
+    z-index: 2;
+    margin-top: 0.02em;
+    padding-left: clamp(20px, 9vw, 132px);
+    line-height: 0.78;
+  }
+
+  .abh-g-line--em em {
+    display: inline-block;
+    padding-right: 0.12em;
+    color: var(--g-champ);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.16em;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    line-height: 0.82;
+  }
+
+  .abh-g-foot {
+    max-width: 480px;
+    margin-top: clamp(28px, 4vw, 48px);
+    padding-top: 22px;
+    border-top: 1px solid var(--g-line);
+  }
+
+  .abh-g-body {
+    margin: 0;
+    color: var(--g-muted);
+    font-size: clamp(0.98rem, 1.08vw, 1.06rem);
+    letter-spacing: 0.002em;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  .abh-g-figure {
+    position: relative;
+    z-index: 2;
+    grid-column: 7 / -1;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    width: min(100%, clamp(520px, 41.5vw, 600px));
+    margin: clamp(8px, 1.8vw, 24px) 0 0;
+  }
+
+  .abh-g-reveal {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .abh-g-media {
+    position: relative;
+    aspect-ratio: 3 / 4.02;
+    overflow: hidden;
+    border-radius: 999px 999px 4px 4px;
+    background: #191510;
+  }
+
+  .abh-g-img {
+    position: absolute;
+    top: -8%;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+    object-position: 50% 46%;
+    filter: saturate(0.93) contrast(1.03);
+    transform-origin: 50% 42%;
+    transition: filter 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+  }
+
+  .abh-g-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+      linear-gradient(90deg, rgba(12, 11, 10, 0.7) 0%, rgba(12, 11, 10, 0.28) 22%, transparent 50%),
+      linear-gradient(180deg, transparent 64%, rgba(12, 11, 10, 0.4) 100%);
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  .abh-g-edge {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 1px solid rgba(232, 210, 162, 0.24);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color 0.7s ease;
+  }
+
+  .abh-g-cap {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 18px;
+    color: var(--g-dim);
+    font-size: 0.69rem;
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    line-height: 1.55;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .abh-g-cap__rule {
+    display: block;
+    flex: none;
+    width: 36px;
+    height: 1px;
+    margin-top: 0.78em;
+    background: rgba(232, 210, 162, 0.48);
+    transition: width 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .abh-g-cap em {
+    color: var(--g-champ);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.18rem;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .abh-g-figure:hover .abh-g-img {
+      filter: saturate(1.04) contrast(1.04) brightness(1.06);
+    }
+
+    .abh-g-figure:hover .abh-g-shade {
+      opacity: 0.72;
+    }
+
+    .abh-g-figure:hover .abh-g-edge {
+      border-color: rgba(232, 210, 162, 0.56);
+    }
+
+    .abh-g-figure:hover .abh-g-cap__rule {
+      width: 80px;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .abh-g-line--em {
+      padding-left: clamp(20px, 7vw, 92px);
+    }
+  }
+
+  @media (max-width: 920px) {
+    .abh-g-stage {
+      display: block;
+    }
+
+    .abh-g-title {
+      font-size: clamp(3.2rem, 11.4vw, 6.4rem);
+    }
+
+    .abh-g-line--em {
+      padding-left: clamp(20px, 8vw, 72px);
+    }
+
+    .abh-g-foot {
+      max-width: 540px;
+      margin-top: 32px;
+    }
+
+    .abh-g-figure {
+      width: min(84%, 480px);
+      margin: 38px 0 0 auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .abh-g {
+      padding: 72px 0 78px;
+    }
+
+    .abh-g-inner {
+      width: calc(100% - 40px);
+    }
+
+    .abh-g-top {
+      flex-wrap: wrap;
+      gap: 9px 16px;
+      margin-bottom: 32px;
+    }
+
+    .abh-g-kicker,
+    .abh-g-place {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+    }
+
+    .abh-g-title {
+      font-size: clamp(3rem, 14vw, 5.4rem);
+      letter-spacing: -0.058em;
+      line-height: 0.9;
+    }
+
+    .abh-g-line--em {
+      margin-top: 0.04em;
+      padding-left: clamp(12px, 5vw, 26px);
+    }
+
+    .abh-g-line--em em {
+      font-size: 1.1em;
+    }
+
+    .abh-g-foot {
+      margin-top: 28px;
+      padding-top: 18px;
+    }
+
+    .abh-g-body {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .abh-g-figure {
+      width: calc(100% - 30px);
+      margin-top: 34px;
+    }
+
+    .abh-g-media {
+      aspect-ratio: 3 / 3.88;
+    }
+
+    .abh-g-cap {
+      justify-content: flex-start;
+      gap: 11px;
+      margin-top: 14px;
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      text-align: left;
+    }
+
+    .abh-g-cap em {
+      font-size: 1.08rem;
+    }
+
+    .abh-g-halo {
+      top: 34%;
+      right: -24%;
+      width: 110vw;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .abh-g *,
+    .abh-g *::before,
+    .abh-g *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

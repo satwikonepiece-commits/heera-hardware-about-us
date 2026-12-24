@@ -1,0 +1,18 @@
+---
+interface Props {
+  placement: "header" | "footer" | "symbol";
+  label?: string;
+}
+
+const { placement, label } = Astro.props;
+const source = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/logos/heerahardware.png`;
+---
+
+<span
+  class:list={["heera-logo", `heera-logo--${placement}`]}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+>
+  <img class="heera-logo__image" src={source} width="2172" height="724" alt="">
+</span>

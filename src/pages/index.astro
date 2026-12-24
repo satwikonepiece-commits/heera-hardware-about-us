@@ -1,0 +1,551 @@
+---
+import { compileBrowserScript } from "../client/compile";
+import introSource from "../client/intro.ts?raw";
+import HeeraHeader from "../components/HeeraHeader.astro";
+import HeeraLogo from "../components/HeeraLogo.astro";
+import AboutMonograph from "../components/concepts/AboutMonograph.astro";
+import ProductShowcase from "../components/ProductShowcase.astro";
+
+// Resolve local files at build time so missing logos never produce empty tiles.
+const brandFiles = Object.keys(import.meta.glob("/public/assets/brands/*.png"));
+const logoFiles = Object.keys(import.meta.glob("/public/logos/*")).map(path => path.split("/").pop()!);
+const additionalBrands = [
+  "Hafele", "Neotra", "Blum", "Ebco", "Starrs", "Oyster", "Jal", "Europa", "Aagna", "Viking",
+].flatMap(alt => {
+  const src = `assets/brands/${alt.toLowerCase()}.png`;
+  if (brandFiles.includes(`/public/${src}`)) return [{ src, alt }];
+  const pattern = new RegExp(`^${alt}(?:[-_ ]logo)?\\.(png|svg|webp|jpe?g|avif)$`, "i");
+  const file = logoFiles.find(name => pattern.test(name.normalize("NFD").replace(/\p{M}/gu, "")));
+  return file ? [{ src: `logos/${encodeURIComponent(file)}`, alt }] : [];
+});
+const brandCount = 15 + additionalBrands.length;
+
+const introScript = compileBrowserScript(introSource, "intro.ts");
+const fontStyles = [
+  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;600;700&family=Inter:wght@400..750&family=Plus+Jakarta+Sans:wght@300..800&display=swap",
+  "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap",
+  "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap",
+];
+
+const reviewShowrooms = {
+  main: "Main showroom",
+  sleek: "Sleek Studio",
+  krishna: "Krishna Palace branch",
+  paints: "Asian Paints Colourideas",
+};
+
+const reviews = [
+  {
+    id: "mallikarjun", name: "Mallikarjun Agali", initials: "MA", store: "main", stars: 5,
+    quote: "She understood our requirements, explained the available options clearly, and helped us choose the right products.",
+  },
+  {
+    id: "satwik", name: "SatwikT 1080", initials: "ST", store: "sleek", stars: 5,
+    quote: "Amazing service got our kitchen remodeled with modern looks",
+  },
+  {
+    id: "ramachandra", name: "Ramachandra D Joshi", initials: "RJ", store: "krishna", stars: 5,
+    quote: "One Stop Shop for all Hardware, Paint, kitchen, furnishing etc., Excellent collection.",
+  },
+  {
+    id: "narayanan", name: "Narayanan Sundaresan", initials: "NS", store: "main", stars: 5,
+    quote: "Really excellent and one of its kind in northern Karnataka. Good sales team to support also.",
+  },
+  {
+    id: "laxmi", name: "Laxmi Ayyam", initials: "LA", store: "sleek", stars: 5,
+    quote: "Work done by the employee were on time and perfect.",
+  },
+  {
+    id: "dwayne", name: "Dwayne Simmons", initials: "DS", store: "paints", stars: 5,
+    quote: "Best colour combination given by heera paint shop",
+  },
+  {
+    id: "aneena", name: "Aneena Engineering Works", initials: "AE", store: "main", stars: 5,
+    quote: "Beautiful store well maintained polite staff reasonable price",
+  },
+  {
+    id: "bailuru", name: "Bailuru Mallayya", initials: "BM", store: "krishna", stars: 4,
+    quote: "I have been buying plumbing materials for almost a year now. There are affordable quality quantity items.",
+  },
+  {
+    id: "yankanagowda", name: "Yankanagowda M P", initials: "YM", store: "sleek", stars: 5,
+    quote: "Great work and thank you for your efforts",
+  },
+  {
+    id: "santhu", name: "Santhu RS", initials: "SR", store: "paints", stars: 4,
+    quote: "Best solution given by heera trade links shop colour combination medam thank you medam",
+  },
+  {
+    id: "kanak", name: "Kanak Kumar", initials: "KK", store: "main", stars: 5,
+    quote: "good brands and excellent pricing at one place",
+  },
+  {
+    id: "shivakumar", name: "Shivakumar Hirematada", initials: "SH", store: "krishna", stars: 5,
+    quote: "Good quality maintenance and Brand metirials",
+  },
+  {
+    id: "mallesh", name: "mallesh b", initials: "MB", store: "paints", stars: 4,
+    quote: "Fully satisfied I am happy to visit this shop",
+  },
+  {
+    id: "ajit", name: "Ajit M Bhurat", initials: "AB", store: "sleek", stars: 5,
+    quote: "Ultimate building material store",
+  },
+  {
+    id: "adugula", name: "ADUGULA LEELA SATISH", initials: "AS", store: "krishna", stars: 5,
+    quote: "Availability of vast varieties … reasonable prices.",
+  },
+  {
+    id: "tyre", name: "tyre house", initials: "TH", store: "main", stars: 5,
+    quote: "I liked Simpolo Roman oro and also ordered it",
+  },
+  {
+    id: "shekshavali", name: "Shekshavali M", initials: "SM", store: "paints", stars: 4,
+    quote: "Best service given by here's paint shop",
+  },
+  {
+    id: "ityam", name: "Ityam Perumal Nadar", initials: "IN", store: "sleek", stars: 5,
+    quote: "Good work 👍",
+  },
+  {
+    id: "pravallika", name: "Pravallika Narayan", initials: "PN", store: "krishna", stars: 4,
+    quote: "Nice n good quality products but the price was bit high .....",
+  },
+  {
+    id: "yashovarma", name: "Yashovarma", initials: "Y", store: "paints", stars: 5,
+    quote: "Well Service given colour combination medam and responding well thank you medam",
+  },
+] as const;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171614">
+  <style is:inline>html { background: #171614; }</style>
+  <meta name="description" content="The story and values of Heera Hardware in Hosapete, serving customers since 1983.">
+  <title>Our Story &amp; Values | Heera Hardware</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="heera-hardware-icon.png">
+  <link rel="preload" as="image" href="logos/heerahardware.png" fetchpriority="high">
+  <link rel="preload" as="image" href="photos/heera-building.webp" fetchpriority="high">
+  <!-- Let the doors paint while the external typefaces load. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {fontStyles.map((href) => (
+    <link rel="preload" href={href} as="style" onload="this.removeAttribute('onload');this.setAttribute('rel','stylesheet')">
+  ))}
+  <noscript>{fontStyles.map((href) => <link rel="stylesheet" href={href} />)}</noscript>
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script is:inline src="data/awards.js" defer></script>
+  <script is:inline src="script.js" defer></script>
+</head>
+<body>
+  <HeeraHeader />
+  <main class="main-with-about-banner" id="home">
+    <section class="about-intro" id="about-us" aria-labelledby="about-banner-title">
+      <div class="about-intro__bg" aria-hidden="true">
+        <img class="about-intro__photo" src="photos/heera-building.webp" width="780" height="521" alt="" decoding="async" fetchpriority="high">
+        <div class="about-intro__shade"></div>
+      </div>
+      <div class="about-intro__stage">
+        <h1 class="about-intro__title" id="about-banner-title">
+          <span class="about-intro__word">About</span>
+          <span class="about-intro__word">us</span>
+        </h1>
+        <p class="about-intro__meta">
+          <span>Since <time datetime="1983">1983</time></span>
+        </p>
+      </div>
+    </section>
+    <script is:inline set:html={introScript}></script>
+    <AboutMonograph />
+    <section class="awards-section" id="milestones" aria-labelledby="awards-title" aria-roledescription="carousel" data-awards>
+      <div class="awards-card" data-reveal="section">
+        <header class="awards-heading">
+          <p class="awards-eyebrow">SINCE 1983</p>
+          <h2 class="awards-title" id="awards-title">Awards we're <span>proud of</span></h2>
+          <p class="awards-intro">A few of the recognitions we've received.</p>
+        </header>
+        <p class="awards-empty" data-award-empty>
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="12" r="8"/><path d="m16 8 1.2 2.4 2.7.4-1.9 1.9.4 2.7-2.4-1.3-2.4 1.3.4-2.7-1.9-1.9 2.7-.4ZM10 18l-2 10 8-4 8 4-2-10"/>
+          </svg>
+          <span>Certificate photos are not available yet.</span>
+        </p>
+        <div class="awards-stage" id="awards-feature" role="group" aria-label="Award certificates" hidden></div>
+        <template data-award-template>
+          <button type="button" class="award-slide">
+            <span class="award-frame">
+              <img decoding="async" alt="" draggable="false">
+              <span class="award-image-status" hidden>Certificate image unavailable.</span>
+            </span>
+            <span class="award-caption"><strong></strong></span>
+          </button>
+        </template>
+        <p class="awards-sr" role="status" data-award-status></p>
+        <div class="awards-controls" role="group" aria-label="Browse awards" hidden>
+          <button type="button" class="awards-arrow" data-award-prev aria-label="Previous award" aria-controls="awards-feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+          </button>
+          <div class="awards-numbers" role="group" aria-label="Choose award"></div>
+          <button type="button" class="awards-arrow" data-award-next aria-label="Next award" aria-controls="awards-feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <dialog class="awards-dialog" aria-labelledby="awards-dialog-title">
+        <header class="awards-dialog-heading">
+          <h3 id="awards-dialog-title"></h3>
+          <button type="button" class="awards-arrow" aria-label="Close award image" autofocus><span aria-hidden="true">&#215;</span></button>
+        </header>
+        <figure>
+          <div class="awards-dialog-image">
+            <img decoding="async" alt="">
+            <p class="award-image-status" hidden>Certificate image unavailable.</p>
+          </div>
+          <figcaption>
+            <p data-award-description hidden></p>
+            <a data-award-original>Open original image</a>
+            <a data-award-view hidden>View award</a>
+          </figcaption>
+        </figure>
+      </dialog>
+    </section>
+    <section class="reviews-section" id="reviews" aria-labelledby="reviews-title" data-reviews>
+      <div class="reviews-layout">
+        <header class="reviews-heading">
+          <h2 id="reviews-title">What our <br>customers say</h2>
+          <div class="reviews-meta">
+            <div class="reviews-rating">
+              <div class="reviews-rating-score" role="img" aria-label="4.8 out of 5 stars">
+                <strong aria-hidden="true">4.8</strong>
+                <span class="review-stars reviews-rating-stars" aria-hidden="true">★★★★★</span>
+              </div>
+              <p>Google rating</p>
+            </div>
+            <a class="reviews-google-link" href="https://www.google.com/maps/search/?api=1&amp;query=Heera+Hardware&amp;query_place_id=ChIJ9SLFtlfVuTsRTdQklPQNomI" aria-label="See all reviews on Google">
+              See all reviews
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>
+            </a>
+          </div>
+        </header>
+
+        <div class="reviews-stage" id="reviews-grid">
+          {reviews.map((review) => (
+            <article class="review-card" data-review-store={review.store} aria-labelledby={`review-${review.id}`}>
+              <span class="review-quote-mark" aria-hidden="true">“</span>
+              <div class="review-card-top">
+                <span class="review-stars" role="img" aria-label={`${review.stars} out of 5 stars`}>
+                  {Array.from({ length: 5 }, (_, star) => (
+                    <span class={`review-star${star >= review.stars ? " is-empty" : ""}`} aria-hidden="true">{star < review.stars ? "★" : "☆"}</span>
+                  ))}
+                </span>
+              </div>
+              <blockquote><p>{review.quote}</p></blockquote>
+              <div class="review-byline">
+                <span class="review-initials" aria-hidden="true">{review.initials}</span>
+                <div>
+                  <h3 id={`review-${review.id}`}>{review.name}</h3>
+                  <p>{reviewShowrooms[review.store]}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <nav class="reviews-pagination" aria-label="Review pages" hidden>
+          <div class="reviews-page-buttons" role="group" aria-label="Choose review page"></div>
+          <div class="reviews-page-nav">
+            <button type="button" class="reviews-page-arrow" aria-label="Previous page" aria-controls="reviews-grid" data-reviews-prev>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+            </button>
+            <p class="reviews-page-status" data-reviews-status role="status" aria-live="polite"></p>
+            <button type="button" class="reviews-page-arrow" aria-label="Next page" aria-controls="reviews-grid" data-reviews-next>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <section class="story-section" id="our-story" aria-labelledby="story-title" data-story>
+      <div class="story-stage">
+        <!-- Decorative cutaway: each product names the group that lights up. -->
+        <svg class="story-house" viewBox="0 0 1000 760" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <g class="story-house-shell">
+            <path d="M105 300 470 80 900 285M132 308 470 105 873 294M175 282V650H870V294M175 650 95 716H790L870 650M175 426H870M570 237V650M175 650H870"/>
+            <path d="M175 282 470 105V252M470 105 570 237M175 426 132 456M175 650V670M870 650V670"/>
+            <path d="M225 315H330V385H225ZM277 315V385M225 350H330M640 325H728V391H640ZM684 325V391M640 358H728"/>
+            <path d="M90 733H810M470 53V70M80 300H110M910 285H940" stroke-dasharray="4 8"/>
+          </g>
+          <g data-house-part="pipes">
+            <path d="M793 206V263H839V565H808M801 206V255H847V573H808M839 418H611V502M847 410H603V502M839 370H787M839 530H731"/>
+            <path d="M833 306H853M833 314H853M833 475H853M833 483H853M598 463H616M598 471H616"/>
+            <circle cx="843" cy="596" r="14"/><path d="M843 582V610M829 596H857M839 573V581M847 573V581"/>
+          </g>
+          <g data-house-part="tank">
+            <ellipse cx="747" cy="119" rx="73" ry="19"/>
+            <path d="M674 119V198C674 224 820 224 820 198V119M674 145C674 171 820 171 820 145M674 173C674 199 820 199 820 173M674 198C674 224 820 224 820 198M722 99V89H771V99M690 217V230M803 217V230"/>
+            <ellipse cx="747" cy="119" rx="57" ry="11"/>
+          </g>
+          <g data-house-part="adhesive">
+            <path d="M176 659H858M166 667H848M185 659 192 667M210 659 217 667M235 659 242 667M260 659 267 667M285 659 292 667M310 659 317 667M335 659 342 667M360 659 367 667M385 659 392 667M410 659 417 667M435 659 442 667M460 659 467 667M485 659 492 667M510 659 517 667M535 659 542 667M560 659 567 667M585 659 592 667M610 659 617 667M635 659 642 667M660 659 667 667M685 659 692 667M710 659 717 667M735 659 742 667M760 659 767 667M785 659 792 667M810 659 817 667"/>
+            <path d="M235 581H283L278 629H240ZM236 581C236 552 282 552 282 581M243 599H275M293 625 326 600 329 630ZM319 605 312 587 318 583 326 602"/>
+          </g>
+          <g data-house-part="tiles">
+            <path d="M175 650H870L790 716H95ZM155 667H849M133 685H827M112 703H806M275 650 195 716M375 650 295 716M475 650 395 716M575 650 495 716M675 650 595 716M775 650 695 716"/>
+          </g>
+          <g data-house-part="bath">
+            <path d="M618 538H716C716 571 700 580 666 580S618 569 618 538ZM640 581V635H695V581M658 537V518C658 502 680 502 680 518V522M649 527H669"/>
+            <path d="M760 451V435C760 416 795 416 795 435M779 451H811M779 455 775 465M789 455V467M800 455 804 465M748 435V638H833V435M748 638H833M756 625H825"/>
+            <path d="M614 449H712V491H614Z"/>
+          </g>
+          <g data-house-part="kitchen">
+            <path d="M211 476H530V492H211ZM219 492V552H523V492M294 492V552M370 492V552M446 492V552M230 506H246M306 506H322M382 506H398M458 506H474"/>
+            <path d="M216 330H421V398H216ZM284 330V398M352 330V398M273 354V372M341 354V372M409 354V372M454 322H496V370L520 397H430L454 370ZM439 403H511"/>
+            <path d="M234 476V460C234 444 258 444 258 460V463M266 482H309M443 482H506M452 475V466H474V475M485 475V466H502V475"/>
+            <path d="M345 575H518V590H345ZM355 590V635H508V590M429 590V635"/>
+          </g>
+          <g data-house-part="paints">
+            <path d="M367 278H542V413H367Z" fill="currentColor" fill-opacity=".07"/>
+            <path d="M377 289H532M377 301H532M377 313H532M436 324H532M436 336H532M436 348H532M436 360H532M436 372H532M436 384H532M436 396H532"/>
+            <path d="M488 295H521V310H488ZM504 310V321H478V349M473 349H483V374H473ZM455 593H489L486 626H458ZM455 593C455 574 489 574 489 593"/>
+          </g>
+          <g data-house-part="door">
+            <path d="M574 460H621V650M574 460V650M582 470H613V640H582ZM587 484H608V555H587ZM587 582H608V626H587"/>
+            <rect x="600" y="560" width="8" height="19" rx="2"/><path d="M604 565H592M604 572V574"/>
+          </g>
+          <g data-house-part="more">
+            <path d="M333 249H429V310H333ZM381 249V310M333 279H429M481 163V217M464 217H498L505 233H457ZM310 639V603M310 619C281 617 283 594 310 603M310 626C336 624 339 600 310 611M295 639H325L321 650H299Z"/>
+            <circle cx="517" cy="440" r="5"/><path d="M510 440H524M517 433V447"/>
+          </g>
+        </svg>
+
+        <div class="story-act story-range" data-story-act="range">
+          <header class="story-range-heading" data-reveal="flow">
+            <p class="story-eyebrow">Every part. One place.</p>
+            <h2 class="story-title" id="story-title">You name it,<br><em>we have it.</em></h2>
+          </header>
+          <ul class="story-ranges" role="list" aria-label="Everything for your home">
+            <li data-range="pipes"><span class="story-range-index" aria-hidden="true">01 / 09</span>Pipes</li>
+            <li data-range="tank"><span class="story-range-index" aria-hidden="true">02 / 09</span>Water tanks</li>
+            <li data-range="adhesive"><span class="story-range-index" aria-hidden="true">03 / 09</span>Tile adhesive</li>
+            <li data-range="tiles"><span class="story-range-index" aria-hidden="true">04 / 09</span>Tiles</li>
+            <li data-range="bath"><span class="story-range-index" aria-hidden="true">05 / 09</span>Bath fittings</li>
+            <li data-range="kitchen"><span class="story-range-index" aria-hidden="true">06 / 09</span>Modular kitchens</li>
+            <li data-range="paints"><span class="story-range-index" aria-hidden="true">07 / 09</span>Paints</li>
+            <li data-range="door"><span class="story-range-index" aria-hidden="true">08 / 09</span>Door locks</li>
+            <li data-range="more"><span class="story-range-index" aria-hidden="true">09 / 09</span>and more.</li>
+          </ul>
+          <p class="story-scroll-note" aria-hidden="true">Scroll to see it come together <span>↓</span></p>
+        </div>
+
+        <div class="story-act story-age" data-story-act="age" aria-labelledby="story-age-title">
+          <h3 class="story-age-title" id="story-age-title">
+            <span class="story-age-number">43</span>
+            <span class="story-age-copy">Years</span>
+          </h3>
+          <p class="story-age-caption">Over four decades of your trust</p>
+          <p class="story-since">Heera Hardware · Since 1983</p>
+        </div>
+
+        <div class="story-act story-brands" data-story-act="brands" aria-labelledby="story-brands-title">
+          <div class="story-brands-top">
+            <p class="story-eyebrow">The names you trust</p>
+          </div>
+          <h3 class="story-brands-title" id="story-brands-title" data-reveal="flow">Good brands.<br><em>All under one roof.</em></h3>
+          <ul class="story-brand-wall" role="list" aria-label="Brands in our showrooms"
+            style={{ "--brand-rows-wide": Math.ceil(brandCount / 5), "--brand-rows-narrow": Math.ceil(brandCount / 3) }}>
+            <li class="story-brand-tile"><img src="logos/asian-paints-classic-colour.png" alt="Asian Paints"></li>
+            <li class="story-brand-tile"><img src="logos/jaquar.svg" alt="Jaquar"></li>
+            <li class="story-brand-tile"><img src="logos/kajaria.svg" alt="Kajaria"></li>
+            <li class="story-brand-tile"><img src="logos/hindware-italian-collection-white.png" alt="Hindware Italian Collection"></li>
+            <li class="story-brand-tile"><img class="story-brand-logo--compact" src="logos/godrej.png" alt="Godrej"></li>
+            <li class="story-brand-tile"><img src="logos/astral-pipes-blue.png" alt="Astral Pipes"></li>
+            <li class="story-brand-tile"><img src="logos/simpolo-black.png" alt="Simpolo"></li>
+            <li class="story-brand-tile"><img src="logos/sleek-by-asian-paints.png" alt="Sleek by Asian Paints"></li>
+            <li class="story-brand-tile"><img class="story-brand-logo--compact" src="logos/greenply.svg" alt="Greenply"></li>
+            <li class="story-brand-tile"><img class="story-brand-logo--compact" src="logos/hettich.svg" alt="Hettich"></li>
+            <li class="story-brand-tile"><img src="logos/faber-green.png" alt="Faber"></li>
+            <li class="story-brand-tile"><img class="story-brand-logo--compact" src="logos/franke.svg" alt="Franke"></li>
+            <li class="story-brand-tile"><img src="logos/geberit.svg" alt="Geberit"></li>
+            <li class="story-brand-tile"><img class="story-brand-logo--compact" src="logos/yale.png" alt="Yale"></li>
+            <li class="story-brand-tile"><img class="story-brand-logo--wood-pallette" src="logos/Wood%20Pallette.png" alt="Wood Pallette"></li>
+            {additionalBrands.map(({ src, alt }) => (
+              <li class="story-brand-tile"><img src={src} alt={alt}></li>
+            ))}
+          </ul>
+          <div class="story-invitation">
+            <a class="story-cta" id="contact" href="https://wa.me/919916264956" aria-label="Visit our showroom on WhatsApp">
+              Visit our showroom <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ProductShowcase />
+
+    <section class="showroom-visit" id="what-we-stand-for" aria-labelledby="showroom-visit-title" data-showroom-visit>
+      <header>
+        <p class="section-label">VISIT OUR SHOWROOM</p>
+        <h2 class="section-title showroom-visit-title" id="showroom-visit-title">
+          Your dream home,
+          <span>waiting for you to walk in.</span>
+        </h2>
+        <p class="showroom-visit-intro">See the designs full size and picture them in your own home.</p>
+      </header>
+
+      <ul class="showroom-visit-grid" role="list">
+        <li class="showroom-visit-item">
+          <article class="showroom-visit-card">
+            <img class="showroom-visit-photo" src="photos/13.webp" srcset="photos/13-800w.webp 800w, photos/13.webp 1360w" sizes="auto, (max-width: 760px) 90vw, 33vw" width="1360" height="907" loading="lazy" decoding="async" alt="Floor tiles and full-size wall tile displays in the showroom.">
+            <div class="showroom-visit-copy">
+              <h3>Floors and walls</h3>
+              <p>The tile you'll love coming home to.</p>
+            </div>
+          </article>
+        </li>
+        <li class="showroom-visit-item">
+          <article class="showroom-visit-card">
+            <img class="showroom-visit-photo" src="photos/products/bathroom.webp" srcset="photos/products/bathroom-800w.webp 800w, photos/products/bathroom.webp 1240w" sizes="auto, (max-width: 760px) 90vw, 33vw" width="1240" height="930" loading="lazy" decoding="async" alt="Showroom bathroom display with a basin and a glass shower enclosure.">
+            <div class="showroom-visit-copy">
+              <h3>Bathrooms</h3>
+              <p>A fresh start to every morning.</p>
+            </div>
+          </article>
+        </li>
+        <li class="showroom-visit-item">
+          <article class="showroom-visit-card">
+            <img class="showroom-visit-photo" src="photos/showroom/modular-kitchens.webp" srcset="photos/showroom/modular-kitchens-800w.webp 800w, photos/showroom/modular-kitchens.webp 1280w" sizes="auto, (max-width: 760px) 90vw, 33vw" width="1280" height="960" loading="lazy" decoding="async" alt="Blue modular kitchen display with a central island.">
+            <div class="showroom-visit-copy">
+              <h3>Colours and kitchens</h3>
+              <p>Spaces your family will want to gather in.</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+
+      <a class="showroom-visit-button" href="https://www.google.com/maps/search/?api=1&amp;query=Heera+Hardware&amp;query_place_id=ChIJ9SLFtlfVuTsRTdQklPQNomI" target="_blank" rel="noopener">
+        Plan your visit
+      </a>
+    </section>
+
+  </main>
+<!-- Footer -->
+<style is:inline>
+  .site-footer {
+    --charcoal: #0d0d0e;
+    --cream: #F6F3EE;
+    --gold: #8B6320;
+    --font-body: 'Inter', sans-serif;
+
+    box-sizing: border-box;
+    width: 100%;
+    padding: clamp(24px, 3.5vw, 42px) clamp(20px, 4vw, 64px) clamp(20px, 3vw, 36px);
+    background: var(--charcoal);
+    color: var(--cream);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .site-footer *,
+  .site-footer *::before,
+  .site-footer *::after {
+    box-sizing: border-box;
+  }
+
+  .site-footer__inner {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .site-footer__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: clamp(12px, 3vw, 32px);
+    font-family: var(--font-body);
+    font-size: clamp(.6875rem, .95vw, .8125rem);
+    line-height: 1.4;
+    letter-spacing: .01em;
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: clamp(12px, 2.2vw, 28px);
+  }
+
+  .site-footer__links a {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+    border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .site-footer__links a::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left center;
+    content: "";
+  }
+
+  .site-footer__links a:hover::after,
+  .site-footer__links a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .site-footer__links a:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 4px;
+  }
+
+  .site-footer__since {
+    flex: none;
+    margin: 0;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+
+  .site-footer__wordmark {
+    margin: clamp(28px, 4.8vw, 68px) 0 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-footer__links a::after {
+      transition: transform 360ms cubic-bezier(.22, 1, .36, 1);
+    }
+  }
+</style>
+
+<footer class="site-footer" aria-labelledby="site-footer-title">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <nav class="site-footer__links" aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#contact">Book a Consultation</a>
+      </nav>
+      <p class="site-footer__since">Since 1983</p>
+    </div>
+
+    <h2 class="site-footer__wordmark" id="site-footer-title" aria-label="Heera Hardware">
+      <HeeraLogo placement="footer" />
+    </h2>
+  </div>
+</footer>
+</body>
+</html>

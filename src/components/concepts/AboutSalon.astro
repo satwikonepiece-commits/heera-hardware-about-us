@@ -1,0 +1,470 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const image = `${base}/photos/heera-storefront-hero.jpeg`;
+---
+
+<section class="abh-s" data-abh-concept="salon" aria-labelledby="abh-s-title">
+  <div class="abh-s-inner">
+    <div class="abh-s-visual">
+      <figure class="abh-s-figure">
+        <span class="abh-s-stamp" aria-hidden="true" data-s-stamp><small>Since</small><strong>1983</strong></span>
+        <div class="abh-s-canvas">
+          <span class="abh-s-frame" aria-hidden="true" data-s-frame></span>
+          <div class="abh-s-reveal" data-s-reveal>
+            <img
+              class="abh-s-img"
+              data-s-img
+              src={image}
+              width="960"
+              height="1280"
+              alt="The Heera Hardware showroom facade in Hosapete, with its gold sign and brand displays."
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+        <figcaption class="abh-s-cap" data-s-cap>
+          <span class="abh-s-cap__rule" data-s-cap-rule aria-hidden="true"></span>
+          <span><em>The original storefront</em> — Heera Hardware, Hosapete</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="abh-s-copy">
+      <p class="abh-s-kicker" data-s-top>
+        <span class="abh-s-kicker__rule" aria-hidden="true"></span>
+        About Heera Hardware
+      </p>
+
+      <h2 class="abh-s-title" id="abh-s-title">
+        <span class="abh-s-line"><span class="abh-s-line__in" data-s-line>A homegrown</span></span>
+        <span class="abh-s-line"><span class="abh-s-line__in" data-s-line>name in</span></span>
+        <span class="abh-s-line"><span class="abh-s-line__in" data-s-line><em>good living.</em></span></span>
+      </h2>
+
+      <div class="abh-s-note">
+        <p class="abh-s-body" data-s-body>
+          For more than forty years, Heera Hardware has been part of Hosapete’s homes — pairing trusted tiles, bath fittings, modular kitchens, paints and door hardware with advice that still remembers your name.
+        </p>
+        <p class="abh-s-meta" data-s-body>
+          <span>Since 1983</span>
+          <span class="abh-s-meta__sep" aria-hidden="true"></span>
+          <span>Hosapete, Karnataka</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .abh-s {
+    --s-bg: #ede3d1;
+    --s-ink: #17130f;
+    --s-soft: #3e352a;
+    --s-muted: #625646;
+    --s-gold: #a57c3b;
+    --s-gold-deep: #88622a;
+    --s-gold-ink: #95702f;
+    --s-line: rgba(23, 19, 15, 0.16);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: clamp(88px, 9.4vw, 138px) 0 clamp(88px, 9vw, 128px);
+    background:
+      radial-gradient(62% 58% at 14% 10%, rgba(255, 251, 241, 0.74) 0%, transparent 64%),
+      var(--s-bg);
+    color: var(--s-ink);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .abh-s *,
+  .abh-s *::before,
+  .abh-s *::after {
+    box-sizing: border-box;
+  }
+
+  .abh-s-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: start;
+    column-gap: clamp(44px, 7.4vw, 118px);
+    width: min(1300px, calc(100% - clamp(40px, 8.4vw, 132px)));
+    margin-inline: auto;
+  }
+
+  .abh-s-visual {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    padding-top: clamp(28px, 4.8vw, 68px);
+    padding-bottom: clamp(20px, 3.2vw, 46px);
+  }
+
+  .abh-s-stamp {
+    position: absolute;
+    bottom: clamp(48px, 4.4vw, 66px);
+    left: clamp(-30px, -2.2vw, -10px);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: var(--s-gold);
+    line-height: 0.72;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+  }
+
+  .abh-s-stamp small {
+    align-self: flex-end;
+    margin: 0 1.1em 0.95em 0;
+    color: #f8ebcf;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: clamp(0.64rem, 0.8vw, 0.76rem);
+    font-weight: 600;
+    letter-spacing: 0.42em;
+    line-height: 1;
+    text-shadow:
+      0 1px 3px rgba(15, 11, 6, 0.85),
+      0 2px 14px rgba(15, 11, 6, 0.7);
+    text-transform: uppercase;
+  }
+
+  .abh-s-stamp strong {
+    font-family: "Bodoni Moda", "Playfair Display", Georgia, serif;
+    font-size: clamp(6.6rem, 13.5vw, 12rem);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.07em;
+    line-height: 0.7;
+    text-shadow: 0 2px 22px rgba(30, 22, 12, 0.14);
+  }
+
+  .abh-s-figure {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - clamp(0px, 3vw, 34px));
+    margin: 0 0 0 auto;
+  }
+
+  .abh-s-canvas {
+    position: relative;
+  }
+
+  .abh-s-frame {
+    position: absolute;
+    z-index: 0;
+    inset: -18px 18px 18px -18px;
+    border: 1px solid rgba(140, 102, 42, 0.74);
+    pointer-events: none;
+    transition:
+      transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+      border-color 0.65s ease;
+  }
+
+  .abh-s-reveal {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 3 / 3.82;
+    overflow: hidden;
+    background: #d6c6ad;
+  }
+
+  .abh-s-reveal::after {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-shadow: inset 0 0 0 1px rgba(23, 19, 15, 0.12);
+    pointer-events: none;
+    content: "";
+  }
+
+  .abh-s-img {
+    position: absolute;
+    top: -7%;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 114%;
+    object-fit: cover;
+    object-position: 50% 56%;
+    filter: saturate(0.7) sepia(0.15) contrast(1.03) brightness(1.01);
+    transform-origin: 50% 52%;
+    transition: filter 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+  }
+
+  .abh-s-cap {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    color: var(--s-muted);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .abh-s-cap__rule {
+    display: block;
+    flex: none;
+    width: 34px;
+    height: 1px;
+    margin-top: 0.8em;
+    background: var(--s-gold);
+    transition: width 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .abh-s-cap em {
+    color: var(--s-ink);
+    font-family: "Bodoni Moda", "Playfair Display", Georgia, serif;
+    font-size: 1.06rem;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    text-transform: none;
+  }
+
+  .abh-s-copy {
+    position: relative;
+    z-index: 4;
+    padding-top: clamp(0px, 1.2vw, 16px);
+  }
+
+  .abh-s-kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 clamp(22px, 2.8vw, 38px);
+    color: var(--s-gold-deep);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .abh-s-kicker__rule {
+    display: block;
+    flex: none;
+    width: 38px;
+    height: 1px;
+    background: var(--s-gold);
+  }
+
+  .abh-s-title {
+    margin: 0;
+    color: var(--s-ink);
+    font-family: "Bodoni Moda", "Playfair Display", Georgia, serif;
+    font-size: clamp(3.3rem, 5.9vw, 5.7rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 0.99;
+    text-wrap: balance;
+  }
+
+  .abh-s-line {
+    display: block;
+    overflow: hidden;
+    margin: -0.09em -0.08em -0.15em 0;
+    padding: 0.09em 0.08em 0.15em 0;
+  }
+
+  .abh-s-line__in {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .abh-s-title em {
+    color: var(--s-gold-ink);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .abh-s-note {
+    max-width: 45ch;
+    margin-top: clamp(30px, 4vw, 52px);
+    padding-top: 24px;
+    border-top: 1px solid var(--s-line);
+  }
+
+  .abh-s-body {
+    margin: 0;
+    color: var(--s-soft);
+    font-size: clamp(0.98rem, 1.06vw, 1.06rem);
+    letter-spacing: 0.002em;
+    line-height: 1.78;
+    text-wrap: pretty;
+  }
+
+  .abh-s-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    margin: 24px 0 0;
+    color: var(--s-gold-deep);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .abh-s-meta__sep {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: rgba(23, 19, 15, 0.28);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .abh-s-figure:hover .abh-s-img {
+      filter: saturate(0.98) sepia(0.03) contrast(1.03) brightness(1.01);
+    }
+
+    .abh-s-figure:hover .abh-s-frame {
+      border-color: var(--s-gold-deep);
+      transform: translate(7px, -7px);
+    }
+
+    .abh-s-figure:hover .abh-s-cap__rule {
+      width: 74px;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .abh-s-inner {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .abh-s-copy {
+      order: 1;
+      padding-top: 0;
+    }
+
+    .abh-s-title {
+      font-size: clamp(3rem, 10.4vw, 6rem);
+    }
+
+    .abh-s-note {
+      max-width: 54ch;
+      margin-top: 32px;
+    }
+
+    .abh-s-visual {
+      order: 2;
+      width: 100%;
+      margin-top: 46px;
+      padding-top: 0;
+      padding-bottom: 24px;
+    }
+
+    .abh-s-figure {
+      width: min(80%, 480px);
+      margin: 0 0 0 auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .abh-s {
+      padding: 72px 0 80px;
+    }
+
+    .abh-s-inner {
+      width: calc(100% - 40px);
+    }
+
+    .abh-s-kicker {
+      gap: 12px;
+      margin-bottom: 24px;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+    }
+
+    .abh-s-title {
+      font-size: clamp(2.8rem, 12.2vw, 5rem);
+      line-height: 1;
+    }
+
+    .abh-s-note {
+      margin-top: 28px;
+      padding-top: 18px;
+    }
+
+    .abh-s-body {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .abh-s-meta {
+      margin-top: 20px;
+      font-size: 0.62rem;
+      letter-spacing: 0.17em;
+      gap: 8px 11px;
+    }
+
+    .abh-s-meta__sep {
+      width: 20px;
+    }
+
+    .abh-s-visual {
+      margin-top: 42px;
+      padding-bottom: 20px;
+    }
+
+    .abh-s-figure {
+      width: calc(100% - 26px);
+      margin-left: auto;
+    }
+
+    .abh-s-frame {
+      inset: -13px 13px 13px -13px;
+    }
+
+    .abh-s-reveal {
+      aspect-ratio: 3 / 3.6;
+    }
+
+    .abh-s-stamp {
+      bottom: 46px;
+      left: -10px;
+    }
+
+    .abh-s-stamp small {
+      margin: 0 0.7em 0.85em 0;
+      font-size: 0.58rem;
+    }
+
+    .abh-s-stamp strong {
+      font-size: clamp(5.6rem, 27vw, 9rem);
+    }
+
+    .abh-s-cap {
+      gap: 10px;
+      margin-top: 20px;
+      font-size: 0.6rem;
+      letter-spacing: 0.13em;
+    }
+
+    .abh-s-cap em {
+      font-size: 0.96rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .abh-s *,
+    .abh-s *::before,
+    .abh-s *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

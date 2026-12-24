@@ -1,0 +1,423 @@
+---
+import { products } from "../data/products";
+---
+
+<section class="products-section" id="products" aria-label="What we sell" aria-roledescription="carousel"
+  style={`--progress: ${1 / products.length}`}>
+  <div class="backdrop">
+    {products.map(({ image, alt }, index) => (
+      <img src={image} alt={alt} hidden={index !== 0} loading="lazy" decoding="async">
+    ))}
+  </div>
+
+  <div class="details" aria-live="polite" aria-atomic="true">
+    {products.map(({ lines, subtitle, description, whatsapp, directions }, index) => (
+      <article inert={index !== 0}>
+        <p class="subtitle">{subtitle}</p>
+        <h2 aria-label={lines.join(" ")}>{lines[0]}<br>{lines[1]}</h2>
+        <p class="description">{description}</p>
+        <div class="actions">
+          <a class="enquire" href={whatsapp} aria-label={`Ask about ${lines.join(" ")} on WhatsApp`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="1.8" d="M21.5 11.8a9.5 9.5 0 0 1-14.1 8.3L2 21.6l1.5-5.2a9.5 9.5 0 1 1 18-4.6Z"/>
+              <path fill="currentColor" d="M8.2 6.7c-.5 0-1.6 1.1-1.6 2.5 0 2.5 3.8 7.1 7.8 7.8 1.3.2 2.9-.6 3.1-2.2.1-.5-.1-.6-.5-.8l-2.2-1c-.3-.1-.5-.1-.7.2l-1 1.1c-.4.4-3.6-1.9-3.8-3.1l.9-1.2c.2-.3.2-.5 0-.9l-.9-2.1c-.2-.4-.7-.3-1.1-.3Z"/>
+            </svg>
+          </a>
+          <a class="directions" href={directions}>Get directions</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="browse">
+    <div class="cards" role="group" aria-label="Choose a category">
+      {products.map(({ lines, image, subtitle }, index) => (
+        <button class="card" type="button" hidden={index === 0} aria-label={`Show ${lines.join(" ")}`}>
+          <img src={image} alt="" loading="lazy" decoding="async" draggable="false">
+          <span class="subtitle">{subtitle}</span>
+          <strong>{lines[0]}<br>{lines[1]}</strong>
+        </button>
+      ))}
+    </div>
+    <div class="controls">
+      <button type="button" aria-label="Previous category" data-previous>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" aria-label="Next category" data-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <span class="track" aria-hidden="true"></span>
+      <span class="number" aria-hidden="true">01</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .products-section {
+    --amber: #ecad29;
+    --display: "Oswald", "Arial Narrow", sans-serif;
+    --headline: min(7.62vw, 13.5svh);
+    --card: clamp(168px, min(14.626vw, 25.9svh), 290px);
+    --gap: clamp(16px, 1.905vw, 38px);
+    --arrow: clamp(52px, min(5.17vw, 9.16svh), 96px);
+    --nav-gap: clamp(20px, 3.6svh, 42px);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    height: 100svh;
+    background: #191816;
+    color: #fff;
+    font: 400 14px/1.5 "Roboto", var(--font-body);
+  }
+
+  .products-section [hidden] { display: none !important; }
+  .products-section :is(p, h2) { margin: 0; }
+  .products-section button {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .products-section :is(button, a):focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  .products-section::before, .track::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 4px;
+    background: var(--amber);
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+  }
+
+  .backdrop, .backdrop::after, .products-section img, .card::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .backdrop { z-index: -1; }
+  .backdrop::after {
+    content: "";
+    z-index: 2;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 48%), transparent 76%),
+      linear-gradient(180deg, rgb(0 0 0 / 14%), rgb(0 0 0 / 26%) 55%, rgb(0 0 0 / 58%));
+  }
+
+  .details {
+    position: absolute;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    left: 5%;
+    top: min(35svh, 100svh - 2 * var(--headline) - 247px);
+    width: 33.5%;
+    text-shadow: 0 2px 15px rgb(0 0 0 / 24%);
+    container-type: inline-size;
+  }
+  .details article { grid-area: 1 / 1; min-width: 0; }
+  .details article[inert] { visibility: hidden; }
+
+  .subtitle {
+    font-size: clamp(16px, 1.633vw, 30px);
+    line-height: 1.25;
+  }
+
+  .subtitle::before {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 4px;
+    margin-bottom: 12px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .details h2 {
+    width: max-content;
+    margin-block: 12px 22px;
+    font: 600 min(var(--headline), 100cqi / var(--title-width, 6))/1 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+  }
+
+  .description { max-width: 400px; }
+  .actions { display: flex; gap: 14px; margin-top: 24px; }
+  .actions a {
+    display: grid;
+    place-items: center;
+    height: 39px;
+    border-radius: 99px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .enquire { width: 39px; background: var(--amber); }
+  .enquire svg { width: 23px; height: 23px; }
+  .directions {
+    padding-inline: 24px;
+    border: 1px solid #fff;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  .browse {
+    position: absolute;
+    left: 41%;
+    right: 0;
+    top: min(42svh, 100svh - var(--card) * 333 / 215 - var(--nav-gap) - var(--arrow) - 24px);
+  }
+
+  .cards {
+    display: flex;
+    gap: var(--gap);
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+
+  .products-section .card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex: 0 0 var(--card);
+    aspect-ratio: 215 / 333;
+    flex-direction: column;
+    justify-content: end;
+    border-radius: 10px;
+    padding: calc(var(--card) * .1) calc(var(--card) * .084);
+    background: #292621;
+    box-shadow: 0 12px 24px rgb(0 0 0 / 32%);
+    text-align: left;
+  }
+
+  .card img { z-index: -2; }
+  .card::before {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(transparent 24%, rgb(0 0 0 / 22%) 46%, rgb(0 0 0 / 86%));
+  }
+  .card .subtitle { font-size: max(12px, var(--card) * .063); }
+  .card .subtitle::before { width: 22px; height: 3px; margin-bottom: 8px; }
+  .card strong {
+    margin-top: 6px;
+    font: 600 calc(var(--card) * .121)/1.09 var(--display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--arrow) * .21);
+    margin: var(--nav-gap) 5vw 0 0;
+  }
+  .controls button {
+    display: grid;
+    place-items: center;
+    width: var(--arrow);
+    height: var(--arrow);
+    border: 1px solid rgb(255 255 255 / 85%);
+    border-radius: 50%;
+  }
+  .controls svg { width: 38%; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  .track {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    background: rgb(255 255 255 / 48%);
+    margin-inline: 1vw;
+  }
+  .track::before { height: 100%; }
+  .number {
+    font: 500 calc(var(--arrow) * .68)/1 var(--display);
+    font-variant-numeric: tabular-nums;
+    min-width: 1.1em;
+    text-align: right;
+  }
+
+  @media (hover: hover) {
+    .controls button:hover, .directions:hover { background: rgb(255 255 255 / 18%); }
+    .card:hover img { filter: brightness(1.14); }
+    .enquire:hover { background: #d89309; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .products-section::before, .track::before { transition: transform 800ms ease-in-out; }
+    .card img { transition: filter 220ms ease; }
+  }
+
+  @media (max-width: 900px), (max-height: 520px) {
+    .products-section {
+      --inset: clamp(20px, 6vw, 48px);
+      --headline: min(17vw, 8svh, 82px);
+      --card: clamp(148px, min(47vw, 23svh), 215px);
+      --arrow: 48px;
+      --nav-gap: 22px;
+      height: auto;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(24px, 4svh, 48px);
+      padding: 68px 0 32px var(--inset);
+    }
+    .backdrop::after {
+      background: linear-gradient(175deg, rgb(0 0 0 / 46%), rgb(0 0 0 / 64%) 48%, rgb(0 0 0 / 46%) 80%, rgb(0 0 0 / 70%));
+    }
+    .details, .browse { position: static; width: auto; }
+    .details { margin-right: var(--inset); }
+    .details h2 { margin-block: 8px 16px; }
+    .actions { margin-top: 18px; }
+    .controls { margin-right: var(--inset); }
+    .card .subtitle { font-size: 11px; }
+  }
+
+  @media (max-width: 900px) and (max-height: 750px) {
+    .products-section {
+      --card: clamp(128px, 22.5svh, 164px);
+      --arrow: 42px;
+      --nav-gap: 15px;
+      padding-block: 56px 18px;
+      gap: 18px;
+    }
+    .subtitle { font-size: 14px; }
+    .subtitle::before { margin-bottom: 6px; height: 3px; }
+    .details h2 { margin-block: 5px 10px; }
+    .description { font-size: 13px; line-height: 1.35; }
+    .actions { margin-top: 12px; }
+    .products-section .card { aspect-ratio: 3 / 4; }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>("#products")!;
+  const row = section.querySelector<HTMLElement>(".cards")!;
+  const cards = Array.from(row.querySelectorAll("button"));
+  const photos = section.querySelectorAll<HTMLImageElement>(".backdrop img");
+  const details = section.querySelectorAll("article");
+  const number = section.querySelector<HTMLElement>(".number")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const timing = { duration: 800, easing: "cubic-bezier(.65, 0, .2, 1)" };
+  let active = 0;
+  let expansion: Animation | undefined;
+
+  // Measure each two-line title in ems so longer names fit even with fallback fonts.
+  function fitTitles() {
+    for (const title of section.querySelectorAll("h2")) {
+      const em = title.getBoundingClientRect().width / parseFloat(getComputedStyle(title).fontSize);
+      title.style.setProperty("--title-width", String(em + .02));
+    }
+  }
+  fitTitles();
+  document.fonts.ready.then(fitTitles);
+  document.fonts.addEventListener("loadingdone", fitTitles);
+
+  function updateCards() {
+    const right = section.getBoundingClientRect().right;
+    for (const card of cards) {
+      card.inert = Boolean(card.hidden) || card.getBoundingClientRect().left >= right;
+    }
+  }
+  new ResizeObserver(updateCards).observe(row);
+
+  function select(index: number, reverse = false) {
+    const target = (index + cards.length) % cards.length;
+    if (target === active) return;
+    // Settle both photo layers before measuring a new move, including rapid clicks.
+    expansion?.finish();
+    for (const animation of row.getAnimations({ subtree: true })) animation.finish();
+    const before = cards.map(card => card.getBoundingClientRect());
+    const previous = active;
+    const restoreFocus = row.contains(document.activeElement) || details[active].contains(document.activeElement);
+    active = target;
+    section.style.setProperty("--progress", String((active + 1) / cards.length));
+    number.textContent = String(active + 1).padStart(2, "0");
+    details[previous].inert = true;
+    details[active].inert = false;
+    cards[previous].hidden = false;
+    cards[active].hidden = true;
+    // Keep the visual order and keyboard tab order in sync around the loop.
+    for (let i = 1; i <= cards.length; i++) row.append(cards[(active + i) % cards.length]);
+    updateCards();
+    if (restoreFocus) cards[(active + 1) % cards.length].focus({ preventScroll: true });
+
+    photos[active].hidden = false;
+    if (reduced.matches) {
+      photos[previous].hidden = true;
+      return;
+    }
+
+    const bounds = section.getBoundingClientRect();
+    const after = cards.map(card => card.getBoundingClientRect());
+    const small = reverse ? after[previous] : before[active];
+    const photo = photos[reverse ? previous : active];
+    photo.style.zIndex = "1";
+    expansion = photo.animate([
+      { left: `${small.left - bounds.left}px`, top: `${small.top - bounds.top}px`,
+        width: `${small.width}px`, height: `${small.height}px`, borderRadius: "10px" },
+      { left: "0px", top: "0px", width: "100%", height: "100%", borderRadius: "0px" },
+    ], { ...timing, direction: reverse ? "reverse" : "normal" });
+    expansion.finished.then(() => {
+      photo.style.zIndex = "";
+      photos[previous].hidden = true;
+    });
+
+    cards.forEach((card, i) => {
+      if (i === active) return;
+      if (reverse && i === previous) {
+        card.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 590, duration: 210, fill: "backwards" });
+      } else if (i !== previous && (reverse || before[i].left > small.left)) {
+        const distance = before[i].left - after[i].left;
+        card.animate([{ transform: `translateX(${distance}px)` }, { transform: "none" }], timing);
+      }
+    });
+    details[active].animate([
+      { opacity: 0, transform: "translateY(24px)" },
+      { opacity: 1, transform: "translateY(0)" },
+    ], { delay: 160, duration: 600, easing: "ease-out", fill: "backwards" });
+  }
+
+  section.querySelector("[data-previous]")!.addEventListener("click", () => select(active - 1, true));
+  section.querySelector("[data-next]")!.addEventListener("click", () => select(active + 1));
+  section.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      const back = event.key === "ArrowLeft";
+      select(active + (back ? -1 : 1), back);
+    }
+  });
+
+  let swipe: PointerEvent | undefined;
+  let swiped = false;
+  row.addEventListener("pointerdown", event => {
+    swiped = false;
+    if (event.isPrimary && event.pointerType !== "mouse") swipe = event;
+  });
+  row.addEventListener("pointercancel", () => { swipe = undefined; });
+  row.addEventListener("pointerup", event => {
+    if (swipe?.pointerId !== event.pointerId) return;
+    const dx = event.clientX - swipe.clientX;
+    const dy = event.clientY - swipe.clientY;
+    swipe = undefined;
+    if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+    swiped = true;
+    select(active + (dx < 0 ? 1 : -1), dx > 0);
+  });
+  cards.forEach((card, index) => card.addEventListener("click", event => {
+    if (!swiped || !event.detail) select(index);
+  }));
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) section.getAnimations({ subtree: true }).forEach(animation => animation.finish());
+  });
+</script>

@@ -1,0 +1,465 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const image = `${base}/photos/showroom/door-hardware.webp`;
+---
+
+<section class="abh-m" id="about-heera" data-abh-concept="monograph" aria-labelledby="abh-m-title">
+  <span class="abh-m-rail" aria-hidden="true" data-m-rail>Since 1983 — Hosapete</span>
+  <span class="abh-m-ghost" aria-hidden="true" data-m-ghost><small>since</small>1983</span>
+
+  <div class="abh-m-inner">
+    <header class="abh-m-top">
+      <p class="abh-m-kicker" data-m-intro>
+        <span class="abh-m-kicker__rule" data-m-rule aria-hidden="true"></span>
+        About Heera Hardware
+      </p>
+      <p class="abh-m-place" data-m-intro>Hosapete, Karnataka</p>
+    </header>
+
+    <div class="abh-m-grid">
+      <div class="abh-m-copy">
+        <h2 class="abh-m-title" id="abh-m-title">
+          <span class="abh-m-line"><span class="abh-m-line__in" data-m-line>The art of</span></span>
+          <span class="abh-m-line"><span class="abh-m-line__in abh-m-line__in--em" data-m-line><em>finishing well.</em></span></span>
+        </h2>
+
+        <div class="abh-m-note">
+          <p class="abh-m-body" data-m-body>
+            Since 1983, Heera Hardware has grown with Hosapete, built on trust, honesty and lasting relationships. In the years ahead, we aim to keep earning that trust and serve the next generation even better.
+          </p>
+        </div>
+      </div>
+
+      <figure class="abh-m-figure">
+        <div class="abh-m-frame" data-m-frame>
+          <img
+            class="abh-m-img"
+            data-m-img
+            src={image}
+            width="1280"
+            height="960"
+            alt="Ornate brass door handles and pulls displayed on a timber wall in the Heera Hardware showroom."
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="abh-m-frame__edge" aria-hidden="true"></span>
+        </div>
+        <figcaption class="abh-m-cap" data-m-cap>
+          <span class="abh-m-cap__rule" data-m-cap-rule aria-hidden="true"></span>
+          <span class="abh-m-cap__copy"><em>Door hardware</em> on display at Heera Hardware, Hosapete</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .abh-m {
+    --m-bg: #100f0c;
+    --m-ink: #f5ecdc;
+    --m-muted: #c8b9a2;
+    --m-dim: #a3937d;
+    --m-gold: #d6b36a;
+    --m-champ: #ead4a4;
+    --m-line: rgba(232, 210, 162, 0.22);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: clamp(88px, 9.2vw, 138px) 0 clamp(96px, 9.5vw, 136px);
+    background:
+      radial-gradient(62% 58% at 80% 14%, rgba(205, 157, 78, 0.09) 0%, transparent 68%),
+      var(--m-bg);
+    color: var(--m-ink);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .abh-m *,
+  .abh-m *::before,
+  .abh-m *::after {
+    box-sizing: border-box;
+  }
+
+  .abh-m-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1300px, calc(100% - clamp(40px, 9vw, 144px)));
+    margin-inline: auto;
+  }
+
+  /* Vertical editorial marker in the outer margin. */
+  .abh-m-rail {
+    position: absolute;
+    top: 50%;
+    right: clamp(14px, 2vw, 30px);
+    z-index: 3;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    color: rgba(232, 210, 162, 0.46);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Giant outlined year sitting behind the composition. */
+  .abh-m-ghost {
+    position: absolute;
+    bottom: clamp(-70px, -3.2vw, -24px);
+    left: clamp(14px, 4vw, 66px);
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: transparent;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(8rem, 17.5vw, 17rem);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.065em;
+    line-height: 0.68;
+    -webkit-text-stroke: 1px rgba(232, 210, 162, 0.19);
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+  }
+
+  .abh-m-ghost small {
+    margin-bottom: 0.72em;
+    margin-left: 0.7em;
+    color: rgba(232, 210, 162, 0.46);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.36em;
+    line-height: 1;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0;
+  }
+
+  .abh-m-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(32px, 4.4vw, 62px);
+  }
+
+  .abh-m-kicker,
+  .abh-m-place {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .abh-m-kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--m-champ);
+  }
+
+  .abh-m-kicker__rule {
+    display: block;
+    flex: none;
+    width: 38px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--m-gold), rgba(214, 179, 106, 0.28));
+  }
+
+  .abh-m-place {
+    color: var(--m-dim);
+    white-space: nowrap;
+  }
+
+  .abh-m-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: start;
+    column-gap: clamp(48px, 5.2vw, 88px);
+  }
+
+  .abh-m-copy {
+    position: relative;
+    z-index: 3;
+    container-type: inline-size;
+  }
+
+  .abh-m-title {
+    margin: 0;
+    color: var(--m-ink);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: min(6.85vw, 6rem);
+    font-size: 17cqi;
+    font-weight: 500;
+    letter-spacing: -0.048em;
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+
+  .abh-m-line {
+    display: block;
+    overflow: hidden;
+    margin: -0.09em 0 -0.13em;
+    padding: 0.09em 0 0.13em;
+    white-space: nowrap;
+  }
+
+  .abh-m-line:last-child {
+    /* Keep the italic descenders inside the reveal mask. */
+    margin-bottom: -0.17em;
+    padding-bottom: 0.17em;
+  }
+
+  @media (min-width: 981px) {
+    .abh-m-title { display: flow-root; }
+
+    /* Align the visible top of Playfair Display with the photo frame. */
+    .abh-m-line:first-child { margin-top: -0.2em; }
+  }
+
+  .abh-m-line__in {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .abh-m-line__in--em {
+    padding-left: 0.04em;
+  }
+
+  .abh-m-line__in em {
+    color: var(--m-champ);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .abh-m-note {
+    max-width: 43ch;
+    margin-top: clamp(28px, 3.4vw, 46px);
+    padding-top: 22px;
+    border-top: 1px solid var(--m-line);
+  }
+
+  .abh-m-body {
+    margin: 0;
+    color: var(--m-muted);
+    font-size: clamp(0.975rem, 1.05vw, 1.06rem);
+    letter-spacing: 0.002em;
+    line-height: 1.78;
+    text-wrap: pretty;
+  }
+
+  .abh-m-figure {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .abh-m-frame {
+    position: relative;
+    aspect-ratio: 1280 / 930;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #1a1713;
+  }
+
+  .abh-m-frame::after {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(90deg, rgba(9, 8, 7, 0.34) 0%, transparent 27%);
+    pointer-events: none;
+    content: "";
+  }
+
+  .abh-m-frame__edge {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 1px solid rgba(232, 210, 162, 0.16);
+    pointer-events: none;
+    transition: border-color 0.7s ease;
+  }
+
+  .abh-m-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 52%;
+    transform-origin: 52% 46%;
+    transition: filter 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+  }
+
+  .abh-m-cap {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .abh-m-cap__rule {
+    display: block;
+    flex: none;
+    width: 36px;
+    height: 1px;
+    margin-top: 0.72em;
+    background: rgba(232, 210, 162, 0.48);
+    transition: width 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .abh-m-cap__copy {
+    color: var(--m-dim);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
+  }
+
+  .abh-m-cap__copy em {
+    color: var(--m-champ);
+    font-style: italic;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .abh-m-figure:hover .abh-m-img {
+      filter: brightness(1.07) saturate(1.04);
+    }
+
+    .abh-m-figure:hover .abh-m-cap__rule {
+      width: 78px;
+    }
+
+    .abh-m-figure:hover .abh-m-frame__edge {
+      border-color: rgba(232, 210, 162, 0.44);
+    }
+  }
+
+  @media (max-width: 1280px) {
+    .abh-m-rail {
+      display: none;
+    }
+
+    .abh-m-ghost {
+      right: clamp(10px, 4vw, 40px);
+      bottom: clamp(-92px, -7vw, -62px);
+      left: auto;
+      align-items: flex-end;
+      font-size: clamp(8rem, 20vw, 13rem);
+    }
+
+    .abh-m-ghost small {
+      margin-right: 0.7em;
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .abh-m-grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: clamp(38px, 6vw, 58px);
+    }
+
+    .abh-m-title {
+      font-size: clamp(3.2rem, 10.4vw, 5.6rem);
+    }
+
+    .abh-m-note {
+      max-width: 52ch;
+    }
+
+    .abh-m-figure {
+      width: min(100%, 660px);
+      justify-self: end;
+    }
+
+    .abh-m-ghost {
+      right: clamp(10px, 4vw, 40px);
+      bottom: clamp(-100px, -8vw, -44px);
+      font-size: clamp(8.5rem, 24vw, 15rem);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .abh-m {
+      padding: 72px 0 120px;
+    }
+
+    .abh-m-inner {
+      width: calc(100% - 40px);
+    }
+
+    .abh-m-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 30px;
+    }
+
+    .abh-m-kicker,
+    .abh-m-place {
+      font-size: 0.66rem;
+      letter-spacing: 0.19em;
+    }
+
+    .abh-m-title {
+      font-size: clamp(2.7rem, 13.4vw, 5rem);
+      letter-spacing: -0.042em;
+    }
+
+    .abh-m-note {
+      max-width: none;
+      margin-top: 28px;
+      padding-top: 18px;
+    }
+
+    .abh-m-body {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .abh-m-figure {
+      width: 100%;
+    }
+
+    .abh-m-frame {
+      aspect-ratio: 4 / 3.35;
+    }
+
+    .abh-m-cap {
+      gap: 11px;
+      margin-top: 14px;
+    }
+
+    .abh-m-cap__copy {
+      font-size: 0.88rem;
+    }
+
+    .abh-m-ghost {
+      right: 14px;
+      bottom: clamp(-30px, -4vw, -12px);
+      font-size: clamp(7.5rem, 35vw, 13rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .abh-m *,
+    .abh-m *::before,
+    .abh-m *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
